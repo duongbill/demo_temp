@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* Custom scrollbar for the form panel */
+.form-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.form-scroll::-webkit-scrollbar-track {
+  background: #7a7a7a;
+}
+.form-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.form-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom scrollbar for preview */
+.preview-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.preview-scroll::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+/* Wireframe placeholder pattern */
+.wireframe-box {
+  background-color: #f1f5f9;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(148, 163, 184, 0.35) 8px,
+    rgba(148, 163, 184, 0.35) 9px
+  );
+  border: 1px dashed #94a3b8;
+}
+
+/* Template preview hover-scroll effect */
+.template-card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.template-card-hover:hover {
+  transform: translateY(-6px);
+}
+
+.template-img-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background-color: #7a7a7a;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 640px) {
+  .template-img-container {
+    height: 260px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .template-img-container {
+    height: 320px;
+  }
+}
+
+.template-img-scroll {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: translateY(0);
+  object-fit: cover;
+  object-position: top;
+}
+
+.template-card-hover:hover .template-img-scroll {
+  transform: translateY(calc(-100% + 200px));
+}
+
+@media (min-width: 640px) {
+  .template-card-hover:hover .template-img-scroll {
+    transform: translateY(calc(-100% + 260px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .template-card-hover:hover .template-img-scroll {
+    transform: translateY(calc(-100% + 320px));
+  }
+}
+
+
