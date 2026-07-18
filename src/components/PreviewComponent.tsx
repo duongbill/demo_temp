@@ -517,20 +517,20 @@ export function PreviewComponent({ formData, isMobile = false, templateId = 1 }:
 
       {/* ══════════════ CTA BANNER ══════════════ */}
       {templateId === 2 ? (
-        <section className={isMobile ? "py-6 text-white" : "py-12 text-white"} style={{ backgroundColor: colors.darkBg }}>
+        <section className={isMobile ? "py-6" : "py-12"} style={{ backgroundColor: colors.light, borderTop: `1px solid ${colors.border}`, borderBottom: `1px solid ${colors.border}` }}>
           <div className={isMobile ? "px-4" : "max-w-[1140px] mx-auto px-4 sm:px-6 md:px-8"}>
             <div className="flex flex-col items-center text-center max-w-2xl mx-auto gap-4">
-              <h2 style={{ ...s.h2, color: colors.textOnDark, textTransform: 'uppercase', marginBottom: 0 }}>
+              <h2 style={{ ...s.h2, textTransform: 'uppercase', marginBottom: 0 }}>
                 {footer.ctaTitle ? footer.ctaTitle.toUpperCase() : 'SẴN SÀNG TRẢI NGHIỆM GIẢI PHÁP?'}
               </h2>
-              <p style={{ ...s.body, color: '#cbd5e1' }}>
+              <p style={s.body}>
                 {footer.ctaDescription || 'Đăng ký tư vấn miễn phí để khám phá giải pháp phù hợp với doanh nghiệp của bạn.'}
               </p>
               <div className={isMobile ? "flex flex-col gap-2.5 w-full mt-2" : "flex flex-wrap justify-center gap-3 mt-2 w-full sm:w-auto"}>
-                <button style={{ fontSize: 12, fontWeight: 600, padding: '10px 20px', background: '#fff', color: colors.darkBg, border: 'none', cursor: 'pointer', borderRadius: 0, width: isMobile ? '100%' : 'auto' }}>
+                <button style={{ fontSize: 12, fontWeight: 600, padding: '10px 20px', background: colors.main, color: '#fff', border: 'none', cursor: 'pointer', borderRadius: 0, width: isMobile ? '100%' : 'auto' }}>
                   {footer.ctaButton1 || 'Đăng ký tư vấn'}
                 </button>
-                <button style={{ fontSize: 12, fontWeight: 500, padding: '10px 20px', background: 'transparent', color: '#fff', border: '1px solid #fff', cursor: 'pointer', borderRadius: 0, width: isMobile ? '100%' : 'auto' }}>
+                <button style={{ fontSize: 12, fontWeight: 500, padding: '10px 20px', background: '#fff', color: colors.main, border: `1px solid ${colors.main}`, cursor: 'pointer', borderRadius: 0, width: isMobile ? '100%' : 'auto' }}>
                   {footer.ctaButton2 || 'Liên hệ chuyên gia'}
                 </button>
               </div>
